@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpringPeople</title>
+<meta name="description" content="SpringPeople: a hand-drawn slingshot game for Android. Fling paper people at wobbly towers of paper, pencil, ink and brick.">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <nav class="seg">
+    <a href="#download" class="on">Download</a>
+    <a href="#versions">Versions</a>
+  </nav>
+</header>
+
+<section class="hero" id="download">
+  <div class="intro">
+    <div class="brand">
+      <img class="icon" src="img/icon.png" alt="SpringPeople icon" width="92" height="92">
+      <h1>SpringPeople</h1>
+    </div>
+    <p class="tag">angry birds but paper, now it is in le site woohooo i host!!!</p>
+
+    <!-- slide-to-download bar (lock/lockbar.js) -->
+    <div class="lockbar" id="lockbar" data-label="slide to download"></div>
+    <p class="meta"><b id="cur-version"></b><br><span id="cur-info"></span></p>
+    <p class="fallback">Or <a id="direct" href="#">tap here to download</a>, then open it and allow installing from this source.</p>
+  </div>
+
+  <div class="stage" aria-hidden="true">
+    <div class="dancer d1"><div class="body plain"></div></div>
+    <div class="dancer d2"><div class="body speedy"></div></div>
+    <div class="dancer d3"><div class="body split"></div></div>
+    <div class="dancer d4"><div class="body cap"></div></div>
+    <div class="dancer d5"><div class="body heavy"></div></div>
+    <div class="dancer d6"><div class="body bomb"></div></div>
+    <div class="floor"></div>
+  </div>
+</section>
+
+<section class="panels" id="versions">
+  <div class="col">
+    <h2>What's New <small id="new-in"></small></h2>
+    <div class="panel"><ul id="whats-new"></ul></div>
+    <h2>Installing</h2>
+    <div class="panel"><ol class="steps">
+      <li>Slide to download the APK.</li>
+      <li>Open it from your notifications or Downloads.</li>
+      <li>If Android asks, allow installing apps from your browser. That's normal for games from outside the Play Store.</li>
+      <li>Updates install over the top and keep your stars, skins and best rounds.</li>
+    </ol></div>
+  </div>
+  <div class="col">
+    <h2>Older Downloads</h2>
+    <div class="panel list" id="older"></div>
+  </div>
+</section>
+
+<footer>SpringPeople · Android 4.0 and up</footer>
+
+<script src="releases.js"></script>
+<script src="site.js"></script>
+<script src="lock/lockbar.js"></script>
+</body>
+</html>

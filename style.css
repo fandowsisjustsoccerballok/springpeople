@@ -1,0 +1,120 @@
+/* SpringPeople download page, in the style of iOS 4: dark linen, glossy bars, slide to unlock. */
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: hidden; }
+body {
+  color: #e8e9ec;
+  font: 15px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: #3b3e43 url(img/linen.png);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: #9cc3ff; }
+
+/* ---- the glossy black bar and its segmented control */
+.bar {
+  position: sticky; top: 0; z-index: 5;
+  height: 46px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(#3a3a3a, #1e1e1e 50%, #0c0c0c 51%, #141414);
+  border-bottom: 1px solid #000; box-shadow: 0 1px 0 rgba(255,255,255,.08), 0 2px 8px rgba(0,0,0,.5);
+}
+.seg { display: flex; border-radius: 6px; overflow: hidden; border: 1px solid #000;
+  box-shadow: 0 1px 0 rgba(255,255,255,.12); }
+.seg a {
+  padding: 6px 18px; font-weight: bold; font-size: 13px; color: #fff; text-decoration: none;
+  text-shadow: 0 -1px 0 #000;
+  background: linear-gradient(#5a5a5a, #3c3c3c 50%, #2c2c2c 51%, #353535);
+}
+.seg a + a { border-left: 1px solid #000; }
+.seg a.on { background: linear-gradient(#1e1e1e, #0a0a0a 50%, #000 51%, #101010);
+  box-shadow: inset 0 1px 4px rgba(0,0,0,.8); }
+
+/* ---- hero: icon, title, slider on the left; phones on the right */
+.hero {
+  display: flex; align-items: center; justify-content: center; gap: 40px;
+  max-width: 1080px; margin: 0 auto; padding: 56px 24px 40px;
+  background: radial-gradient(ellipse at 70% 40%, rgba(255,255,255,.07), transparent 60%);
+}
+.intro { flex: 0 1 430px; }
+.brand { display: flex; align-items: center; gap: 18px; }
+.icon {
+  border-radius: 20px; width: 92px; height: 92px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.3);
+}
+h1 { margin: 0; font-weight: 300; font-size: 64px; letter-spacing: -1px; color: #fff;
+  text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+.tag { font-size: 18px; color: #d6d8dc; margin: 18px 0 24px; }
+
+/* ---- slide to download: Spring's own bar (lock/lockbar.js draws it on a canvas) */
+.lockbar { width: 280px; max-width: 100%; outline: none; -webkit-tap-highlight-color: transparent; }
+.lockbar canvas { display: block; width: 100%; height: auto; aspect-ratio: 280 / 52; touch-action: none; user-select: none; -webkit-user-select: none; }
+
+.meta { margin: 18px 0 4px; font-size: 13px; color: #b7bac0; }
+.meta b { color: #fff; font-size: 14px; }
+.fallback { font-size: 13px; color: #9a9da3; margin: 10px 0 0; }
+
+/* ---- the SpringPeople dancing: each bounces and sways on its own beat, and wobbles
+   through its four drawn frames like in the game (a 4-frame strip stepped through) */
+.stage { position: relative; flex: 0 1 520px; height: 300px; display: flex; align-items: flex-end;
+  justify-content: center; gap: 6px; padding-bottom: 40px; }
+.floor { position: absolute; left: 6%; right: 6%; bottom: 30px; height: 18px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0,0,0,.55), transparent 70%); }
+.dancer { position: relative; z-index: 1; width: 72px; height: 142px; transform-origin: 50% 100%;
+  animation: bounce .62s ease-in-out infinite alternate; }
+.body { width: 100%; height: 100%; background-size: 400% 100%; background-repeat: no-repeat;
+  image-rendering: auto; animation: boil .66s steps(4) infinite; filter: drop-shadow(0 3px 2px rgba(0,0,0,.45)); }
+.body.plain { background-image: url(img/dance_plain.png); }
+.body.speedy { background-image: url(img/dance_speedy.png); }
+.body.split { background-image: url(img/dance_split.png); }
+.body.cap { background-image: url(img/dance_cap.png); width: 108%; margin-left: -4%; height: 104%; margin-top: -4%; }
+.body.heavy { background-image: url(img/dance_heavy.png); }
+.body.bomb { background-image: url(img/dance_bomb.png); }
+.d1 { animation-duration: .58s; animation-delay: -.1s; }
+.d2 { animation-name: hop; animation-duration: .5s; animation-delay: -.3s; }
+.d3 { animation-duration: .66s; animation-delay: -.45s; }
+.d4 { animation-name: sway; animation-duration: .8s; height: 150px; }
+.d5 { animation-name: stomp; animation-duration: .7s; animation-delay: -.2s; width: 80px; height: 156px; }
+.d6 { animation-name: hop; animation-duration: .54s; animation-delay: -.05s; }
+@keyframes boil { from { background-position: 0 0; } to { background-position: 133.333% 0; } }
+@keyframes bounce { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-26px) rotate(6deg); } }
+@keyframes hop { 0%, 100% { transform: translateY(0) scale(1.06, .94); } 50% { transform: translateY(-38px) scale(.96, 1.05) rotate(-8deg); } }
+@keyframes sway { from { transform: rotate(-12deg) translateX(-6px); } to { transform: rotate(12deg) translateX(6px); } }
+@keyframes stomp { 0%, 100% { transform: translateY(0) scale(1.08, .92); } 40% { transform: translateY(-14px) rotate(5deg); } 70% { transform: translateY(0) rotate(-5deg) scale(1.04, .96); } }
+@media (prefers-reduced-motion: reduce) { .dancer, .body { animation: none; } }
+
+/* ---- dark grouped panels */
+.panels { display: flex; gap: 36px; max-width: 1060px; margin: 10px auto 0; padding: 0 24px 40px; }
+.col { flex: 1; }
+h2 { font-size: 17px; margin: 22px 10px 8px; color: #fff; text-shadow: 0 1px 2px #000; }
+h2 small { font-weight: normal; color: #a5a8ad; font-size: 13px; }
+.panel {
+  border-radius: 10px; overflow: hidden; border: 1px solid #0a0a0a;
+  background: linear-gradient(#2b2d31, #232528);
+  box-shadow: 0 1px 0 rgba(255,255,255,.08), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.panel ul, .panel ol { margin: 0; padding: 12px 18px 12px 34px; }
+.panel li { margin: 3px 0; }
+.list .row {
+  display: flex; align-items: center; gap: 14px; padding: 11px 14px; color: #fff; text-decoration: none;
+  border-top: 1px solid #111; box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+.list .row:first-child { border-top: 0; }
+.list .row:active { background: linear-gradient(#2f6fd9, #1b4fb4); }
+.chev { width: 10px; height: 10px; border: solid #9a9da3; border-width: 3px 3px 0 0; transform: rotate(45deg); }
+.v { flex: 1; }
+.v b { display: block; } .v small { color: #9a9da3; }
+.size { color: #b7bac0; font-size: 14px; }
+.empty { padding: 14px 18px; color: #9a9da3; }
+
+footer { text-align: center; padding: 20px 0 34px; font-size: 12px; color: #8e9197; line-height: 1.8; }
+footer a { color: #a9acb2; }
+
+/* ---- phones: one column, mockups under the slider */
+@media (max-width: 860px) {
+  .hero { flex-direction: column; padding-top: 32px; }
+  .intro { flex-basis: auto; width: 100%; max-width: 460px; }
+  h1 { font-size: 38px; }
+  .icon { width: 72px; height: 72px; border-radius: 16px; }
+  .stage { width: 100%; height: 220px; flex-basis: auto; gap: 2px; }
+  .dancer { width: 52px; height: 102px; }
+  .d4 { height: 108px; } .d5 { width: 58px; height: 112px; }
+  .panels { flex-direction: column; gap: 0; }
+}

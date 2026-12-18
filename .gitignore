@@ -1,0 +1,9 @@
+# Never put these online
+.claude/
+CLAUDE.md
+*.env
+.env*
+*.keystore
+*.jks
+*.key
+preview-*.png
