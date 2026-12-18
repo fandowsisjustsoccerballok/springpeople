@@ -55,21 +55,12 @@ h1 { margin: 0; font-weight: 200; font-size: 46px; line-height: 1.05; color: #ff
 @keyframes stomp { 0%, 100% { transform: translateY(0) scale(1.08, .92); } 40% { transform: translateY(-14px) rotate(5deg); } 70% { transform: translateY(0) rotate(-5deg) scale(1.04, .96); } }
 @media (prefers-reduced-motion: reduce) { .dancer, .body { animation: none; } }
 
-/* ---- how to install: three numbered steps side by side */
-h2 { font-size: 17px; margin: 0 0 12px; color: #fff; text-shadow: 0 1px 2px #000; text-align: center; }
+h2 { font-size: 17px; margin: 0 0 12px; color: #fff; text-shadow: 0 1px 2px #000; }
 h2 small { font-weight: normal; color: #a5a8ad; font-size: 13px; }
-.install { max-width: 860px; margin: 0 auto; padding: 38px 20px 10px; }
-.steps { display: flex; gap: 14px; }
-.step { flex: 1; padding: 16px; border-radius: 12px; border: 1px solid #0a0a0a; text-align: center;
-  background: linear-gradient(#2e3034, #232528); box-shadow: 0 1px 0 rgba(255,255,255,.08), inset 0 1px 0 rgba(255,255,255,.06); }
-.step p { margin: 8px 0 0; font-size: 14px; color: #d6d8dc; }
-.num { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 50%;
-  font-weight: bold; color: #fff; background: linear-gradient(#7cb2ff, #2f6fd9 50%, #1b56c2 51%, #2a66d0);
-  box-shadow: 0 1px 2px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.5); text-shadow: 0 -1px 0 rgba(0,0,0,.4); }
-.note { text-align: center; font-size: 13px; color: #9a9da3; margin: 14px 0 0; }
 
 /* ---- what's new and versions: one centred column of grouped tables */
-.info { max-width: 560px; margin: 0 auto; padding: 30px 20px 10px; }
+.info { max-width: 560px; margin: 0 auto; padding: 18px 20px 0; }
+.info:first-of-type { padding-top: 30px; }
 .info h2 { text-align: left; margin: 22px 10px 8px; }
 .group { border-radius: 10px; overflow: hidden; border: 1px solid #0a0a0a; background: linear-gradient(#2b2d31, #232528);
   box-shadow: 0 1px 0 rgba(255,255,255,.08), inset 0 1px 0 rgba(255,255,255,.06); }
@@ -98,5 +89,4 @@ footer { text-align: center; padding: 26px 0 34px; font-size: 12px; color: #8e91
   .stage { min-height: 200px; gap: 2px; }
   .dancer { width: 50px; height: 98px; }
   .d4 { height: 104px; } .d5 { width: 56px; height: 108px; }
-  .steps { flex-direction: column; }
 }
